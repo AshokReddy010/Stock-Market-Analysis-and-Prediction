@@ -1,0 +1,56 @@
+name: security
+
+# Dependency and code scanning on every pull request, on main and every Monday. A known vulnerability in a
+# dependency fails the check; CodeQL results appear in the repository's Security tab.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Known vulnerabilities in dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install pip-audit
+      - name: API packages, both sets (every package is pinned, so no resolution is needed)
+        working-directory: backend
+        run: |
+          pip-audit -r requirements-ci.txt --no-deps --disable-pip --progress-spinner off
+          pip-audit -r requirements.txt --no-deps --disable-pip --progress-spinner off
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Web app production packages
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=low
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4

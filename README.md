@@ -55,11 +55,11 @@ Set `JWT_SECRET` (and optionally `NEWS_API_KEY`) in your shell or a `.env` file 
 - **Accounts.** Self-registration can no longer request admin rights (only an existing admin can create one), usernames must be unique, and passwords need at least 8 characters.
 - **No HTTP calls to itself.** The recommendation and sentiment endpoints call the prediction and news functions directly instead of requesting `localhost:8000`, so they work behind any host or port.
 - **Fixes found by the new tests.** Admin user search crashed because a SQLAlchemy import was missing.
-- **Tests and CI.** `backend/tests` covers registration, login, token tampering, admin-only routes, the forecast and backtest code on synthetic prices, headline scoring and the buy/hold/sell rule. CI runs ruff and pytest, builds the React app, and builds both Docker images.
+- **Tests and CI.** `backend/tests` covers registration, login, token tampering, admin-only routes, the forecast and backtest code on synthetic prices, headline scoring and the buy/hold/sell rule. CI runs ruff and pytest, runs the front-end tests (Vitest) and builds the React app with Vite, and builds both Docker images.
 
 ## Run it locally
 
-You need Python 3.10 and Node.js, plus a free API key from [newsapi.org](https://newsapi.org).
+You need Python 3.11 and Node.js 20 or later, plus a free API key from [newsapi.org](https://newsapi.org).
 
 **Back end**
 
@@ -82,7 +82,7 @@ NEWS_API_KEY=your_key
 ```bash
 cd frontend
 npm install
-npm start
+npm run dev      # npm test runs the front-end tests
 ```
 
 The app opens at `http://localhost:3000` and talks to the API at `http://localhost:8000`.
