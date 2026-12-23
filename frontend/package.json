@@ -8,7 +8,7 @@
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.18.8",
     "react-sparklines": "^1.7.0",
-    "recharts": "^2.15.2"
+    "recharts": "^3.11.3"
   },
   "scripts": {
     "dev": "vite",
