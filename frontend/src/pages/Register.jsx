@@ -4,6 +4,7 @@ import { API } from "../api";
 import { useNavigate, Link } from "react-router-dom";
 import "./Register.css";
 import logo from "../assets/logo.png";
+import bitcoinBg from "../assets/bitcoin-bg.jpg";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -71,7 +72,7 @@ const Register = () => {
       {/* ✅ Register Form */}
       <div className="register-wrapper">
         <div className="register-left">
-          <img src={require("../assets/bitcoin-bg.jpg")} alt="Bitcoin" />
+          <img src={bitcoinBg} alt="Bitcoin" />
         </div>
 
         <div className="register-right">

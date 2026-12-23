@@ -4,6 +4,7 @@ import { API } from "../api";
 import { useNavigate, Link } from "react-router-dom";
 import "./Login.css";
 import logo from "../assets/logo.png";
+import bitcoinBg2 from "../assets/bitcoin-bg2.jpg";
 
 const Login = () => {
   const [formData, setFormData] = useState({ username: "", password: "" });
@@ -60,7 +61,7 @@ const Login = () => {
       {/* ✅ Login Form Section */}
       <div className="login-wrapper">
         <div className="login-left">
-          <img src={require("../assets/bitcoin-bg2.jpg")} alt="Bitcoin" />
+          <img src={bitcoinBg2} alt="Bitcoin" />
         </div>
 
         <div className="login-right">
