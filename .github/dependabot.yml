@@ -7,12 +7,23 @@ updates:
     open-pull-requests-limit: 5
     groups:
       python: { patterns: ["*"], update-types: [minor, patch] }
+    ignore:
+      # numpy 2.5 and later need Python 3.12; the API runs on 3.11.
+      - dependency-name: numpy
+        versions: [">=2.5"]
+      # Major versions change behaviour (pandas 3, bcrypt 5 with passlib, yfinance 1): upgraded deliberately, not weekly.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 5
     groups:
       web: { patterns: ["*"], update-types: [minor, patch] }
+    ignore:
+      # Major versions (Vite, its React plugin, Recharts, jest-dom) are migrations, done deliberately with a visual check.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
