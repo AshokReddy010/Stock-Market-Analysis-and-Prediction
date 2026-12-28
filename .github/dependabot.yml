@@ -8,9 +8,12 @@ updates:
     groups:
       python: { patterns: ["*"], update-types: [minor, patch] }
     ignore:
-      # numpy 2.5 and later need Python 3.12; the API runs on 3.11.
+      # numpy 2.5 and later need Python 3.12; the API runs on 3.11 (supported until October 2027).
       - dependency-name: numpy
         versions: [">=2.5"]
+      # scikit-learn 1.10 and later need Python 3.12 too.
+      - dependency-name: scikit-learn
+        versions: [">=1.10"]
       # Major versions change behaviour (pandas 3, bcrypt 5 with passlib, yfinance 1): upgraded deliberately, not weekly.
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
